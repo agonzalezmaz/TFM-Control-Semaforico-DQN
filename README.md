@@ -1,4 +1,4 @@
-# Control semafórico adaptativo mediante aprendizaje profundo por refuerzo
+# Optimización del tráfico urbano mediante aprendizaje por refuerzo y redes neuronales
 
 **Trabajo Fin de Máster (TFM)**  
 **Autor:** Alberto González Mazuecos  
