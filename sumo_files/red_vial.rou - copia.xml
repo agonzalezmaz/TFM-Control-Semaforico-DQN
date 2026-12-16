@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Fichero de rutas generado para proyecto_red_vial
+     Red: Plaza de los Sagrados Corazones, Madrid
+     Franjas horarias:
+       0-900s     → tráfico ligero (hora valle)
+       900-2700s  → tráfico alto (hora punta)
+       2700-3600s → tráfico medio (bajada)
+     Tipos de vehículo: car (70%), bus (10%), moto (20%)
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- ── Tipos de vehículo ─────────────────────────────────────────── -->
+    <vType id="car"  vClass="passenger"  color="yellow"/>
+    <vType id="bus"  vClass="bus"        color="red"/>
+    <vType id="moto" vClass="motorcycle" color="blue"/>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         FRANJA 1: HORA VALLE (0 - 900s)
+         period alto = pocos vehículos por segundo
+    ══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Flujos principales -->
+    <flow id="valle_car_0"  type="car"  begin="0" end="900" period="exp(0.0354)" from="8014111#0"    to="-317919407#0"/>
+    <flow id="valle_car_1"  type="car"  begin="0" end="900" period="exp(0.0076)" from="1032962168#3" to="11105757#1"/>
+    <flow id="valle_car_2"  type="car"  begin="0" end="900" period="exp(0.0076)" from="43798338#0"   to="-311203089#1"/>
+    <flow id="valle_car_3"  type="car"  begin="0" end="900" period="exp(0.0354)" from="317919407#0"  to="-8014111#4"/>
+    <flow id="valle_car_4"  type="car"  begin="0" end="900" period="exp(0.0076)" from="-11105757#1"  to="-1032962168#3"/>
+    <flow id="valle_car_5"  type="car"  begin="0" end="900" period="exp(0.0076)" from="311203089#1"  to="-8014111#4"/>
+
+    <!-- Flujos cruzados valle -->
+    <flow id="valle_car_6"  type="car"  begin="0" end="900" period="exp(0.0045)" from="8014111#0"    to="-1032962168#3"/>
+    <flow id="valle_car_7"  type="car"  begin="0" end="900" period="exp(0.0045)" from="8014111#0"    to="11105757#1"/>
+    <flow id="valle_car_8"  type="car"  begin="0" end="900" period="exp(0.0045)" from="8014111#0"    to="-311203089#1"/>
+    <flow id="valle_car_9"  type="car"  begin="0" end="900" period="exp(0.0045)" from="1032962168#3" to="-8014111#4"/>
+    <flow id="valle_car_10" type="car"  begin="0" end="900" period="exp(0.0045)" from="1032962168#3" to="-317919407#0"/>
+    <flow id="valle_car_11" type="car"  begin="0" end="900" period="exp(0.0045)" from="1032962168#3" to="-311203089#1"/>
+    <flow id="valle_car_12" type="car"  begin="0" end="900" period="exp(0.0045)" from="43798338#0"   to="-8014111#4"/>
+    <flow id="valle_car_13" type="car"  begin="0" end="900" period="exp(0.0045)" from="43798338#0"   to="-1032962168#3"/>
+    <flow id="valle_car_14" type="car"  begin="0" end="900" period="exp(0.0045)" from="43798338#0"   to="11105757#1"/>
+    <flow id="valle_car_15" type="car"  begin="0" end="900" period="exp(0.0045)" from="317919407#0"  to="-1032962168#3"/>
+    <flow id="valle_car_16" type="car"  begin="0" end="900" period="exp(0.0045)" from="317919407#0"  to="11105757#1"/>
+    <flow id="valle_car_17" type="car"  begin="0" end="900" period="exp(0.0045)" from="317919407#0"  to="-311203089#1"/>
+    <flow id="valle_car_18" type="car"  begin="0" end="900" period="exp(0.0045)" from="-11105757#1"  to="-8014111#4"/>
+    <flow id="valle_car_19" type="car"  begin="0" end="900" period="exp(0.0045)" from="-11105757#1"  to="-317919407#0"/>
+    <flow id="valle_car_20" type="car"  begin="0" end="900" period="exp(0.0045)" from="-11105757#1"  to="-311203089#1"/>
+    <flow id="valle_car_21" type="car"  begin="0" end="900" period="exp(0.0045)" from="311203089#1"  to="-1032962168#3"/>
+    <flow id="valle_car_22" type="car"  begin="0" end="900" period="exp(0.0045)" from="311203089#1"  to="-317919407#0"/>
+    <flow id="valle_car_23" type="car"  begin="0" end="900" period="exp(0.0045)" from="311203089#1"  to="11105757#1"/>
+
+    <!-- Buses valle -->
+    <flow id="valle_bus_0"  type="bus"  begin="0" end="900" period="exp(0.0056)" from="8014111#0"    to="-317919407#0"/>
+    <flow id="valle_bus_1"  type="bus"  begin="0" end="900" period="exp(0.0056)" from="317919407#0"  to="-8014111#4"/>
+    <flow id="valle_bus_2"  type="bus"  begin="0" end="900" period="exp(0.0011)" from="1032962168#3" to="11105757#1"/>
+    <flow id="valle_bus_3"  type="bus"  begin="0" end="900" period="exp(0.0011)" from="311203089#1"  to="-8014111#4"/>
+
+    <!-- Motos valle -->
+    <flow id="valle_moto_0" type="moto" begin="0" end="900" period="exp(0.0022)" from="8014111#0"    to="-311203089#1"/>
+    <flow id="valle_moto_1" type="moto" begin="0" end="900" period="exp(0.0022)" from="43798338#0"   to="-1032962168#3"/>
+    <flow id="valle_moto_2" type="moto" begin="0" end="900" period="exp(0.0022)" from="-11105757#1"  to="-317919407#0"/>
+    <flow id="valle_moto_3" type="moto" begin="0" end="900" period="exp(0.0022)" from="311203089#1"  to="11105757#1"/>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         FRANJA 2: HORA PUNTA (900 - 2700s)
+         period bajo = muchos vehículos por segundo
+    ══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Flujos principales hora punta -->
+    <flow id="punta_car_0"  type="car"  begin="900" end="1800" period="exp(0.0848)" from="8014111#0"    to="-317919407#0"/>
+    <flow id="punta_car_1"  type="car"  begin="900" end="1800" period="exp(0.0181)" from="1032962168#3" to="11105757#1"/>
+    <flow id="punta_car_2"  type="car"  begin="900" end="1800" period="exp(0.0181)" from="43798338#0"   to="-311203089#1"/>
+    <flow id="punta_car_3"  type="car"  begin="900" end="1800" period="exp(0.0848)" from="317919407#0"  to="-8014111#4"/>
+    <flow id="punta_car_4"  type="car"  begin="900" end="1800" period="exp(0.0181)" from="-11105757#1"  to="-1032962168#3"/>
+    <flow id="punta_car_5"  type="car"  begin="900" end="1800" period="exp(0.0181)" from="311203089#1"  to="-8014111#4"/>
+
+    <!-- Flujos cruzados hora punta -->
+    <flow id="punta_car_6"  type="car"  begin="900" end="1800" period="exp(0.0120)" from="8014111#0"    to="-1032962168#3"/>
+    <flow id="punta_car_7"  type="car"  begin="900" end="1800" period="exp(0.0120)" from="8014111#0"    to="11105757#1"/>
+    <flow id="punta_car_8"  type="car"  begin="900" end="1800" period="exp(0.0120)" from="8014111#0"    to="-311203089#1"/>
+    <flow id="punta_car_9"  type="car"  begin="900" end="1800" period="exp(0.0120)" from="1032962168#3" to="-8014111#4"/>
+    <flow id="punta_car_10" type="car"  begin="900" end="1800" period="exp(0.0120)" from="1032962168#3" to="-317919407#0"/>
+    <flow id="punta_car_11" type="car"  begin="900" end="1800" period="exp(0.0120)" from="1032962168#3" to="-311203089#1"/>
+    <flow id="punta_car_12" type="car"  begin="900" end="1800" period="exp(0.0120)" from="43798338#0"   to="-8014111#4"/>
+    <flow id="punta_car_13" type="car"  begin="900" end="1800" period="exp(0.0120)" from="43798338#0"   to="-1032962168#3"/>
+    <flow id="punta_car_14" type="car"  begin="900" end="1800" period="exp(0.0120)" from="43798338#0"   to="11105757#1"/>
+    <flow id="punta_car_15" type="car"  begin="900" end="1800" period="exp(0.0120)" from="317919407#0"  to="-1032962168#3"/>
+    <flow id="punta_car_16" type="car"  begin="900" end="1800" period="exp(0.0120)" from="317919407#0"  to="11105757#1"/>
+    <flow id="punta_car_17" type="car"  begin="900" end="1800" period="exp(0.0120)" from="317919407#0"  to="-311203089#1"/>
+    <flow id="punta_car_18" type="car"  begin="900" end="1800" period="exp(0.0120)" from="-11105757#1"  to="-8014111#4"/>
+    <flow id="punta_car_19" type="car"  begin="900" end="1800" period="exp(0.0120)" from="-11105757#1"  to="-317919407#0"/>
+    <flow id="punta_car_20" type="car"  begin="900" end="1800" period="exp(0.0120)" from="-11105757#1"  to="-311203089#1"/>
+    <flow id="punta_car_21" type="car"  begin="900" end="1800" period="exp(0.0120)" from="311203089#1"  to="-1032962168#3"/>
+    <flow id="punta_car_22" type="car"  begin="900" end="1800" period="exp(0.0120)" from="311203089#1"  to="-317919407#0"/>
+    <flow id="punta_car_23" type="car"  begin="900" end="1800" period="exp(0.0120)" from="311203089#1"  to="11105757#1"/>
+
+    <!-- Buses hora punta -->
+    <flow id="punta_bus_0"  type="bus"  begin="900" end="1800" period="exp(0.0175)" from="8014111#0"    to="-317919407#0"/>
+    <flow id="punta_bus_1"  type="bus"  begin="900" end="1800" period="exp(0.0175)" from="317919407#0"  to="-8014111#4"/>
+    <flow id="punta_bus_2"  type="bus"  begin="900" end="1800" period="exp(0.0037)" from="1032962168#3" to="11105757#1"/>
+    <flow id="punta_bus_3"  type="bus"  begin="900" end="1800" period="exp(0.0037)" from="311203089#1"  to="-8014111#4"/>
+    <flow id="punta_bus_4"  type="bus"  begin="900" end="1800" period="exp(0.0037)" from="43798338#0"   to="-311203089#1"/>
+    <flow id="punta_bus_5"  type="bus"  begin="900" end="1800" period="exp(0.0037)" from="-11105757#1"  to="-1032962168#3"/>
+
+    <!-- Motos hora punta -->
+    <flow id="punta_moto_0" type="moto" begin="900" end="1800" period="exp(0.0060)" from="8014111#0"    to="-311203089#1"/>
+    <flow id="punta_moto_1" type="moto" begin="900" end="1800" period="exp(0.0060)" from="43798338#0"   to="-1032962168#3"/>
+    <flow id="punta_moto_2" type="moto" begin="900" end="1800" period="exp(0.0060)" from="-11105757#1"  to="-317919407#0"/>
+    <flow id="punta_moto_3" type="moto" begin="900" end="1800" period="exp(0.0060)" from="311203089#1"  to="11105757#1"/>
+    <flow id="punta_moto_4" type="moto" begin="900" end="1800" period="exp(0.0060)" from="317919407#0"  to="-311203089#1"/>
+    <flow id="punta_moto_5" type="moto" begin="900" end="1800" period="exp(0.0060)" from="1032962168#3" to="-8014111#4"/>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         FRANJA 3: BAJADA DE TRÁFICO (2700 - 3600s)
+         period medio = tráfico moderado
+    ══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Flujos principales bajada -->
+    <flow id="bajada_car_0"  type="car"  begin="1800" end="3600" period="exp(0.0495)" from="8014111#0"    to="-317919407#0"/>
+    <flow id="bajada_car_1"  type="car"  begin="1800" end="3600" period="exp(0.0106)" from="1032962168#3" to="11105757#1"/>
+    <flow id="bajada_car_2"  type="car"  begin="1800" end="3600" period="exp(0.0106)" from="43798338#0"   to="-311203089#1"/>
+    <flow id="bajada_car_3"  type="car"  begin="1800" end="3600" period="exp(0.0495)" from="317919407#0"  to="-8014111#4"/>
+    <flow id="bajada_car_4"  type="car"  begin="1800" end="3600" period="exp(0.0106)" from="-11105757#1"  to="-1032962168#3"/>
+    <flow id="bajada_car_5"  type="car"  begin="1800" end="3600" period="exp(0.0106)" from="311203089#1"  to="-8014111#4"/>
+
+    <!-- Flujos cruzados bajada -->
+    <flow id="bajada_car_6"  type="car"  begin="1800" end="3600" period="exp(0.0076)" from="8014111#0"    to="-1032962168#3"/>
+    <flow id="bajada_car_7"  type="car"  begin="1800" end="3600" period="exp(0.0076)" from="8014111#0"    to="11105757#1"/>
+    <flow id="bajada_car_8"  type="car"  begin="1800" end="3600" period="exp(0.0076)" from="1032962168#3" to="-8014111#4"/>
+    <flow id="bajada_car_9"  type="car"  begin="1800" end="3600" period="exp(0.0076)" from="43798338#0"   to="-8014111#4"/>
+    <flow id="bajada_car_10" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="43798338#0"   to="11105757#1"/>
+    <flow id="bajada_car_11" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="317919407#0"  to="-1032962168#3"/>
+    <flow id="bajada_car_12" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="317919407#0"  to="-311203089#1"/>
+    <flow id="bajada_car_13" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="-11105757#1"  to="-8014111#4"/>
+    <flow id="bajada_car_14" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="-11105757#1"  to="-317919407#0"/>
+    <flow id="bajada_car_15" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="311203089#1"  to="-317919407#0"/>
+    <flow id="bajada_car_16" type="car"  begin="1800" end="3600" period="exp(0.0076)" from="311203089#1"  to="11105757#1"/>
+
+    <!-- Buses bajada -->
+    <flow id="bajada_bus_0"  type="bus"  begin="1800" end="3600" period="exp(0.0107)" from="8014111#0"    to="-317919407#0"/>
+    <flow id="bajada_bus_1"  type="bus"  begin="1800" end="3600" period="exp(0.0107)" from="317919407#0"  to="-8014111#4"/>
+    <flow id="bajada_bus_2"  type="bus"  begin="1800" end="3600" period="exp(0.0022)" from="311203089#1"  to="-8014111#4"/>
+
+    <!-- Motos bajada -->
+    <flow id="bajada_moto_0" type="moto" begin="1800" end="3600" period="exp(0.0037)" from="8014111#0"    to="-311203089#1"/>
+    <flow id="bajada_moto_1" type="moto" begin="1800" end="3600" period="exp(0.0037)" from="43798338#0"   to="-1032962168#3"/>
+    <flow id="bajada_moto_2" type="moto" begin="1800" end="3600" period="exp(0.0037)" from="-11105757#1"  to="-317919407#0"/>
+
+</routes>

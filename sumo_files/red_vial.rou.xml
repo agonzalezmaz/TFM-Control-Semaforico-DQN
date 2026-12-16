@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Fichero de rutas — Plaza de los Sagrados Corazones, Madrid
+     Red vial simplificada con nomenclatura homogénea
+     Franjas horarias:
+       0-600s    → hora valle (60% de hora punta)
+       600-1200s → hora punta (datos reales veh/hora)
+     Intensidades hora punta (veh/hora):
+       Via 5497 (1005 — Segre): 357 veh/h punta, 214 veh/h valle
+       Via 5498 (1007 — Concha Espina O): 930 veh/h punta, 558 veh/h valle
+       Via 5499 (1009 — Habana S): 577 veh/h punta, 346 veh/h valle
+       Via 5500 (1003 — Habana N): 539 veh/h punta, 323 veh/h valle
+       Via 5501 (1001 — Concha Espina E): 506 veh/h punta, 303 veh/h valle
+       Via 5504 (1011 — Padre Damian): 665 veh/h punta, 399 veh/h valle
+     Tipos de vehiculo: car (70%), bus (10%), moto (20%)
+     Destinos: -1001 (Concha E), -1007 (Concha O), -1011 (Padre Damian)
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Tipos de vehiculo -->
+    <vType id="car"  vClass="passenger"  color="yellow"  emissionClass="HBEFA3/PC_G_EU4"/>
+    <vType id="bus"  vClass="bus"        color="red"  emissionClass="HBEFA3/PC_G_EU4"/>
+    <vType id="moto" vClass="motorcycle" color="blue"  emissionClass="HBEFA3/PC_G_EU4"/>
+
+    <!-- ==========================================================
+         HORA VALLE (0-600s) — 60% de hora punta
+    ========================================================== -->
+
+    <!-- Via 5497 | 1005 (Segre) | 357 veh/h punta -->
+    <flow id="valle_car_0"  type="car"  begin="0" end="600" period="exp(0.016660)" from="1005" to="-1001"/>
+    <flow id="valle_car_1"  type="car"  begin="0" end="600" period="exp(0.012495)" from="1005" to="-1007"/>
+    <flow id="valle_car_2"  type="car"  begin="0" end="600" period="exp(0.012495)" from="1005" to="-1011"/>
+    <flow id="valle_bus_0"   type="bus"  begin="0" end="600" period="exp(0.003570)" from="1005" to="-1001"/>
+    <flow id="valle_bus_1"   type="bus"  begin="0" end="600" period="exp(0.002380)" from="1005" to="-1007"/>
+    <flow id="valle_moto_0" type="moto" begin="0" end="600" period="exp(0.007140)" from="1005" to="-1001"/>
+    <flow id="valle_moto_1" type="moto" begin="0" end="600" period="exp(0.004760)" from="1005" to="-1007"/>
+
+    <!-- Via 5498 | 1007 (Concha Espina O) | 930 veh/h punta -->
+    <flow id="valle_car_3"  type="car"  begin="0" end="600" period="exp(0.043400)" from="1007" to="-1001"/>
+    <flow id="valle_car_4"  type="car"  begin="0" end="600" period="exp(0.032550)" from="1007" to="-1007"/>
+    <flow id="valle_car_5"  type="car"  begin="0" end="600" period="exp(0.032550)" from="1007" to="-1011"/>
+    <flow id="valle_bus_2"   type="bus"  begin="0" end="600" period="exp(0.009300)" from="1007" to="-1001"/>
+    <flow id="valle_bus_3"   type="bus"  begin="0" end="600" period="exp(0.006200)" from="1007" to="-1007"/>
+    <flow id="valle_moto_2" type="moto" begin="0" end="600" period="exp(0.018600)" from="1007" to="-1001"/>
+    <flow id="valle_moto_3" type="moto" begin="0" end="600" period="exp(0.012400)" from="1007" to="-1007"/>
+
+    <!-- Via 5499 | 1009 (Habana S) | 577 veh/h punta -->
+    <flow id="valle_car_6"  type="car"  begin="0" end="600" period="exp(0.026927)" from="1009" to="-1001"/>
+    <flow id="valle_car_7"  type="car"  begin="0" end="600" period="exp(0.020195)" from="1009" to="-1007"/>
+    <flow id="valle_car_8"  type="car"  begin="0" end="600" period="exp(0.020195)" from="1009" to="-1011"/>
+    <flow id="valle_bus_4"   type="bus"  begin="0" end="600" period="exp(0.005770)" from="1009" to="-1001"/>
+    <flow id="valle_bus_5"   type="bus"  begin="0" end="600" period="exp(0.003847)" from="1009" to="-1007"/>
+    <flow id="valle_moto_4" type="moto" begin="0" end="600" period="exp(0.011540)" from="1009" to="-1001"/>
+    <flow id="valle_moto_5" type="moto" begin="0" end="600" period="exp(0.007693)" from="1009" to="-1007"/>
+
+    <!-- Via 5500 | 1003 (Habana N) | 539 veh/h punta -->
+    <flow id="valle_car_9"  type="car"  begin="0" end="600" period="exp(0.025153)" from="1003" to="-1001"/>
+    <flow id="valle_car_10"  type="car"  begin="0" end="600" period="exp(0.018865)" from="1003" to="-1007"/>
+    <flow id="valle_car_11"  type="car"  begin="0" end="600" period="exp(0.018865)" from="1003" to="-1011"/>
+    <flow id="valle_bus_6"   type="bus"  begin="0" end="600" period="exp(0.005390)" from="1003" to="-1001"/>
+    <flow id="valle_bus_7"   type="bus"  begin="0" end="600" period="exp(0.003593)" from="1003" to="-1007"/>
+    <flow id="valle_moto_6" type="moto" begin="0" end="600" period="exp(0.010780)" from="1003" to="-1001"/>
+    <flow id="valle_moto_7" type="moto" begin="0" end="600" period="exp(0.007187)" from="1003" to="-1007"/>
+
+    <!-- Via 5501 | 1001 (Concha Espina E) | 506 veh/h punta -->
+    <flow id="valle_car_12"  type="car"  begin="0" end="600" period="exp(0.023613)" from="1001" to="-1001"/>
+    <flow id="valle_car_13"  type="car"  begin="0" end="600" period="exp(0.017710)" from="1001" to="-1007"/>
+    <flow id="valle_car_14"  type="car"  begin="0" end="600" period="exp(0.017710)" from="1001" to="-1011"/>
+    <flow id="valle_bus_8"   type="bus"  begin="0" end="600" period="exp(0.005060)" from="1001" to="-1001"/>
+    <flow id="valle_bus_9"   type="bus"  begin="0" end="600" period="exp(0.003373)" from="1001" to="-1007"/>
+    <flow id="valle_moto_8" type="moto" begin="0" end="600" period="exp(0.010120)" from="1001" to="-1001"/>
+    <flow id="valle_moto_9" type="moto" begin="0" end="600" period="exp(0.006747)" from="1001" to="-1007"/>
+
+    <!-- Via 5504 | 1011 (Padre Damian) | 665 veh/h punta -->
+    <flow id="valle_car_15"  type="car"  begin="0" end="600" period="exp(0.031033)" from="1011" to="-1001"/>
+    <flow id="valle_car_16"  type="car"  begin="0" end="600" period="exp(0.023275)" from="1011" to="-1007"/>
+    <flow id="valle_car_17"  type="car"  begin="0" end="600" period="exp(0.023275)" from="1011" to="-1011"/>
+    <flow id="valle_bus_10"   type="bus"  begin="0" end="600" period="exp(0.006650)" from="1011" to="-1001"/>
+    <flow id="valle_bus_11"   type="bus"  begin="0" end="600" period="exp(0.004433)" from="1011" to="-1007"/>
+    <flow id="valle_moto_10" type="moto" begin="0" end="600" period="exp(0.013300)" from="1011" to="-1001"/>
+    <flow id="valle_moto_11" type="moto" begin="0" end="600" period="exp(0.008867)" from="1011" to="-1007"/>
+
+    <!-- ==========================================================
+         HORA PUNTA (600-1200s) — datos reales Ayuntamiento Madrid
+    ========================================================== -->
+
+    <!-- Via 5497 | 1005 (Segre) | 357 veh/h punta -->
+    <flow id="punta_car_0"  type="car"  begin="600" end="1200" period="exp(0.027767)" from="1005" to="-1001"/>
+    <flow id="punta_car_1"  type="car"  begin="600" end="1200" period="exp(0.020825)" from="1005" to="-1007"/>
+    <flow id="punta_car_2"  type="car"  begin="600" end="1200" period="exp(0.020825)" from="1005" to="-1011"/>
+    <flow id="punta_bus_0"   type="bus"  begin="600" end="1200" period="exp(0.005950)" from="1005" to="-1001"/>
+    <flow id="punta_bus_1"   type="bus"  begin="600" end="1200" period="exp(0.003967)" from="1005" to="-1007"/>
+    <flow id="punta_moto_0" type="moto" begin="600" end="1200" period="exp(0.011900)" from="1005" to="-1001"/>
+    <flow id="punta_moto_1" type="moto" begin="600" end="1200" period="exp(0.007933)" from="1005" to="-1007"/>
+
+    <!-- Via 5498 | 1007 (Concha Espina O) | 930 veh/h punta -->
+    <flow id="punta_car_3"  type="car"  begin="600" end="1200" period="exp(0.072333)" from="1007" to="-1001"/>
+    <flow id="punta_car_4"  type="car"  begin="600" end="1200" period="exp(0.054250)" from="1007" to="-1007"/>
+    <flow id="punta_car_5"  type="car"  begin="600" end="1200" period="exp(0.054250)" from="1007" to="-1011"/>
+    <flow id="punta_bus_2"   type="bus"  begin="600" end="1200" period="exp(0.015500)" from="1007" to="-1001"/>
+    <flow id="punta_bus_3"   type="bus"  begin="600" end="1200" period="exp(0.010333)" from="1007" to="-1007"/>
+    <flow id="punta_moto_2" type="moto" begin="600" end="1200" period="exp(0.031000)" from="1007" to="-1001"/>
+    <flow id="punta_moto_3" type="moto" begin="600" end="1200" period="exp(0.020667)" from="1007" to="-1007"/>
+
+    <!-- Via 5499 | 1009 (Habana S) | 577 veh/h punta -->
+    <flow id="punta_car_6"  type="car"  begin="600" end="1200" period="exp(0.044878)" from="1009" to="-1001"/>
+    <flow id="punta_car_7"  type="car"  begin="600" end="1200" period="exp(0.033658)" from="1009" to="-1007"/>
+    <flow id="punta_car_8"  type="car"  begin="600" end="1200" period="exp(0.033658)" from="1009" to="-1011"/>
+    <flow id="punta_bus_4"   type="bus"  begin="600" end="1200" period="exp(0.009617)" from="1009" to="-1001"/>
+    <flow id="punta_bus_5"   type="bus"  begin="600" end="1200" period="exp(0.006411)" from="1009" to="-1007"/>
+    <flow id="punta_moto_4" type="moto" begin="600" end="1200" period="exp(0.019233)" from="1009" to="-1001"/>
+    <flow id="punta_moto_5" type="moto" begin="600" end="1200" period="exp(0.012822)" from="1009" to="-1007"/>
+
+    <!-- Via 5500 | 1003 (Habana N) | 539 veh/h punta -->
+    <flow id="punta_car_9"  type="car"  begin="600" end="1200" period="exp(0.041922)" from="1003" to="-1001"/>
+    <flow id="punta_car_10"  type="car"  begin="600" end="1200" period="exp(0.031442)" from="1003" to="-1007"/>
+    <flow id="punta_car_11"  type="car"  begin="600" end="1200" period="exp(0.031442)" from="1003" to="-1011"/>
+    <flow id="punta_bus_6"   type="bus"  begin="600" end="1200" period="exp(0.008983)" from="1003" to="-1001"/>
+    <flow id="punta_bus_7"   type="bus"  begin="600" end="1200" period="exp(0.005989)" from="1003" to="-1007"/>
+    <flow id="punta_moto_6" type="moto" begin="600" end="1200" period="exp(0.017967)" from="1003" to="-1001"/>
+    <flow id="punta_moto_7" type="moto" begin="600" end="1200" period="exp(0.011978)" from="1003" to="-1007"/>
+
+    <!-- Via 5501 | 1001 (Concha Espina E) | 506 veh/h punta -->
+    <flow id="punta_car_12"  type="car"  begin="600" end="1200" period="exp(0.039356)" from="1001" to="-1001"/>
+    <flow id="punta_car_13"  type="car"  begin="600" end="1200" period="exp(0.029517)" from="1001" to="-1007"/>
+    <flow id="punta_car_14"  type="car"  begin="600" end="1200" period="exp(0.029517)" from="1001" to="-1011"/>
+    <flow id="punta_bus_8"   type="bus"  begin="600" end="1200" period="exp(0.008433)" from="1001" to="-1001"/>
+    <flow id="punta_bus_9"   type="bus"  begin="600" end="1200" period="exp(0.005622)" from="1001" to="-1007"/>
+    <flow id="punta_moto_8" type="moto" begin="600" end="1200" period="exp(0.016867)" from="1001" to="-1001"/>
+    <flow id="punta_moto_9" type="moto" begin="600" end="1200" period="exp(0.011244)" from="1001" to="-1007"/>
+
+    <!-- Via 5504 | 1011 (Padre Damian) | 665 veh/h punta -->
+    <flow id="punta_car_15"  type="car"  begin="600" end="1200" period="exp(0.051722)" from="1011" to="-1001"/>
+    <flow id="punta_car_16"  type="car"  begin="600" end="1200" period="exp(0.038792)" from="1011" to="-1007"/>
+    <flow id="punta_car_17"  type="car"  begin="600" end="1200" period="exp(0.038792)" from="1011" to="-1011"/>
+    <flow id="punta_bus_10"   type="bus"  begin="600" end="1200" period="exp(0.011083)" from="1011" to="-1001"/>
+    <flow id="punta_bus_11"   type="bus"  begin="600" end="1200" period="exp(0.007389)" from="1011" to="-1007"/>
+    <flow id="punta_moto_10" type="moto" begin="600" end="1200" period="exp(0.022167)" from="1011" to="-1001"/>
+    <flow id="punta_moto_11" type="moto" begin="600" end="1200" period="exp(0.014778)" from="1011" to="-1007"/>
+
+</routes>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    actuated.add.xml — Detectores E2 y control actuado
+    Plaza de los Sagrados Corazones, Madrid
+
+    Implementa control semafórico actuado (tipo NEMA) sobre la red simplificada.
+    Los detectores E2 se ubican en los carriles de aproximación a cada semáforo,
+    a 10 metros del stop line, con una longitud de 30 metros para capturar
+    la cola inmediata.
+
+    Parámetros de control actuado:
+      minDur   = 20s  → verde mínimo garantizado (seguridad peatonal)
+      maxDur   = 90s  → verde máximo (evita bloqueo total del otro acceso)
+      max-gap  = 3.5s → tiempo máximo entre vehículos para extender el verde
+      detector-gap  = 2.0s → umbral de gap para considerar carril vacío
+      passing-time  = 2.0s → tiempo mínimo para que un vehículo cruce
+-->
+
+<additional>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         DETECTORES E2 — uno por carril de aproximación
+         pos: negativo = distancia al final del carril (stop line)
+         length: longitud del detector en metros
+    ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- S1 — 98989153 Concha Espina E (edge 1001, 3 carriles, L=154m) -->
+    <laneAreaDetector id="det_1001_0" lane="1001_0" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1001_1" lane="1001_1" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1001_2" lane="1001_2" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+
+    <!-- S2 — 100881579 Habana N (edge 1003, 2 carriles, L=144m) -->
+    <laneAreaDetector id="det_1003_0" lane="1003_0" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1003_1" lane="1003_1" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+
+    <!-- S3 — 98999837 Segre (edge 1005, 3 carriles, L=149m) -->
+    <laneAreaDetector id="det_1005_0" lane="1005_0" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1005_1" lane="1005_1" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1005_2" lane="1005_2" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+
+    <!-- S4 — 98989155 Concha Espina O (edge 1007, 3 carriles, L=133m) -->
+    <laneAreaDetector id="det_1007_0" lane="1007_0" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1007_1" lane="1007_1" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1007_2" lane="1007_2" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+
+    <!-- S5 — 98999560 Habana S (edge 1009, 3 carriles, L=107m) -->
+    <laneAreaDetector id="det_1009_0" lane="1009_0" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1009_1" lane="1009_1" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1009_2" lane="1009_2" pos="-40" length="100"
+        freq="1" file="NUL" friendlyPos="true"/>
+
+    <!-- S6 — 98988033 Padre Damián (edge 1011, 2 carriles, L=81m) -->
+    <laneAreaDetector id="det_1011_0" lane="1011_0" pos="-40" length="80"
+        freq="1" file="NUL" friendlyPos="true"/>
+    <laneAreaDetector id="det_1011_1" lane="1011_1" pos="-40" length="80"
+        freq="1" file="NUL" friendlyPos="true"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTROL ACTUADO — sobreescribe type="static" por type="actuated"
+         manteniendo las fases originales del net.xml
+    ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- S1 — 98989153 Concha Espina E -->
+    <tlLogic id="98989153" type="actuated" programID="actuated" offset="0">
+        <param key="max-gap"       value="3.5"/>
+        <param key="detector-gap"  value="2.0"/>
+        <param key="passing-time"  value="2.0"/>
+        <param key="linkMaxDur"    value="90"/>
+        <param key="linkMinDur"    value="20"/>
+        <phase duration="35" minDur="20" maxDur="90"
+               state="GGGGGGrrrrrrrGGGGGGGGGr"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yyyyyyrrrrrrryyyyyyyyyr"/>
+        <phase duration="79" minDur="20" maxDur="90"
+               state="gggrrrgGgGGGGrrrrrrrrrG"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yyyrrryyyyyyyrrrrrrrrry"/>
+    </tlLogic>
+
+    <!-- S2 — 100881579 Habana N -->
+    <tlLogic id="100881579" type="actuated" programID="actuated" offset="0">
+        <param key="max-gap"       value="3.5"/>
+        <param key="detector-gap"  value="2.0"/>
+        <param key="passing-time"  value="2.0"/>
+        <param key="linkMaxDur"    value="90"/>
+        <param key="linkMinDur"    value="20"/>
+        <phase duration="34" minDur="20" maxDur="90"
+               state="GGGGGGrrrr"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yyyyyyrrrr"/>
+        <phase duration="80" minDur="20" maxDur="90"
+               state="rrrrrrGGGG"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="rrrrrryyyy"/>
+    </tlLogic>
+
+    <!-- S3 — 98999837 Segre -->
+    <tlLogic id="98999837" type="actuated" programID="actuated" offset="0">
+        <param key="max-gap"       value="3.5"/>
+        <param key="detector-gap"  value="2.0"/>
+        <param key="passing-time"  value="2.0"/>
+        <param key="linkMaxDur"    value="90"/>
+        <param key="linkMinDur"    value="20"/>
+        <phase duration="34" minDur="20" maxDur="90"
+               state="GGGGGrrrr"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yyyyyrrrr"/>
+        <phase duration="80" minDur="20" maxDur="90"
+               state="rrrrrGGGG"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="rrrrryyyy"/>
+    </tlLogic>
+
+    <!-- S4 — 98989155 Concha Espina O -->
+    <tlLogic id="98989155" type="actuated" programID="actuated" offset="0">
+        <param key="max-gap"       value="3.5"/>
+        <param key="detector-gap"  value="2.0"/>
+        <param key="passing-time"  value="2.0"/>
+        <param key="linkMaxDur"    value="90"/>
+        <param key="linkMinDur"    value="20"/>
+        <phase duration="35" minDur="20" maxDur="90"
+               state="GGGGGGrrrrrrrGGGGGGGGG"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yyyyyyrrrrrrryyyyyyyyy"/>
+        <phase duration="79" minDur="20" maxDur="90"
+               state="rrrrrrGGGGGGGrrrrrrggg"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="rrrrrryyyyyyyrrrrrryyy"/>
+    </tlLogic>
+
+    <!-- S5 — 98999560 Habana S -->
+    <tlLogic id="98999560" type="actuated" programID="actuated" offset="0">
+        <param key="max-gap"       value="3.5"/>
+        <param key="detector-gap"  value="2.0"/>
+        <param key="passing-time"  value="2.0"/>
+        <param key="linkMaxDur"    value="90"/>
+        <param key="linkMinDur"    value="20"/>
+        <phase duration="34" minDur="20" maxDur="90"
+               state="GGGGGGrrrr"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yyyyyyrrrr"/>
+        <phase duration="80" minDur="20" maxDur="90"
+               state="rrrrrrGGGG"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="rrrrrryyyy"/>
+    </tlLogic>
+
+    <!-- S6 — 98988033 Padre Damián -->
+    <tlLogic id="98988033" type="actuated" programID="actuated" offset="0">
+        <param key="max-gap"       value="3.5"/>
+        <param key="detector-gap"  value="2.0"/>
+        <param key="passing-time"  value="2.0"/>
+        <param key="linkMaxDur"    value="90"/>
+        <param key="linkMinDur"    value="20"/>
+        <phase duration="34" minDur="20" maxDur="90"
+               state="rGGGGGGrrrr"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="ryyyyyyrrrr"/>
+        <phase duration="80" minDur="20" maxDur="90"
+               state="GrrrrrrGGGG"/>
+        <phase duration="3"  minDur="3"  maxDur="3"
+               state="yrrrrrryyyy"/>
+    </tlLogic>
+
+</additional>
